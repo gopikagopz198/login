@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+        <h1 class="text-dark mb-4 " style="font-size: 40px; font-weight: 400;">
+          Welcome To <br> Employee Portal
+        </h1>
+
+        <input id="inputName" type="text" class="form-control mt-3" placeholder="Enter name">
+        <input id="inputPaswd" type="password" class="form-control mt-3" placeholder="Enter password">
+        <button onclick="login()" class="btn btn-primary mt-3">Login</button>
+      </div>
+
+      <div class="col-md-6 text-center">
+        <img src="./istockphoto-1281150061-612x612-removebg-preview - Copy.png" alt="Employee Image" class="img-fluid rounded">
+      </div>
+
+    </div>
+  </div>
+</body>
+<script>
+    const login=()=>{
+        const name=document.getElementById('inputName').value
+        const paswd=document.getElementById('inputPaswd').value
+        if(name&&paswd){
+            sessionStorage.setItem("username",name)
+            sessionStorage.setItem("password",paswd)
+            window.location="logout.html"
+        }
+        else{
+            alert("please fill the form completely")
+        }
+    }
+</script>
+</html>
