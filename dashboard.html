@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Navbar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+ <div>
+    
+  <nav class="navbar  " style="background-color: rgb(158, 202, 150);">
+    <div class="container-fluid">
+      <button onclick="logout()" class="btn btn-danger ms-auto">Logout</button>
+
+
+    </div>
+
+  </nav>
+     <div>
+        <h1 class="m-5 text-success">Welcome <span id="output" class="text-warning">User Name</span></h1>
+     </div>
+    
+ </div>
+
+</body>
+<script>
+    if(sessionStorage.getItem("username")){
+        let output=document.getElementById('output')
+        output.innerHTML=sessionStorage.getItem("username")
+    }
+    else{
+        alert("please login")
+        window.location="index.html"
+    }
+    const logout=()=>{
+        sessionStorage.removeItem("username")
+        sessionStorage.clear()
+        window.location="index.html"
+    }
+</script>
+</html>
